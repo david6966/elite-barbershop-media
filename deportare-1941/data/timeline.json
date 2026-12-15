@@ -1,0 +1,108 @@
+{
+ "duration": 124.0,
+ "fps": 30,
+ "lines": {
+  "I1": 0.6,
+  "I2": 4.3,
+  "I3": 8.2,
+  "O1": 14.75,
+  "M1": 16.6,
+  "T1": 19.3,
+  "O2": 24.6,
+  "T2": 26.4,
+  "A1": 28.2,
+  "T3": 34.3,
+  "O3": 36.4,
+  "I4": 38.7,
+  "I5": 44.2,
+  "V1": 46.2,
+  "M2": 48.2,
+  "I6": 50.8,
+  "I7": 55.3,
+  "I8": 62.3,
+  "O4": 66.8,
+  "A2": 68.4,
+  "T4": 71.4,
+  "I9": 77.9,
+  "M3": 78.8,
+  "I10": 80.7,
+  "I11": 85.0,
+  "I12": 92.3,
+  "I13": 98.0,
+  "B1": 100.5,
+  "B2": 108.8,
+  "B3": 114.5
+ },
+ "speakers": {
+  "I": {
+   "name": "ileana",
+   "file": "ileana_raw.mp3",
+   "pitch": 1.12
+  },
+  "M": {
+   "name": "mama",
+   "file": "mama_raw.mp3",
+   "pitch": 1.0
+  },
+  "V": {
+   "name": "vasilica",
+   "file": "vasilica_raw.mp3",
+   "pitch": 1.26
+  },
+  "O": {
+   "name": "ofiter",
+   "file": "ofiter_raw.mp3",
+   "pitch": 1.0
+  },
+  "A": {
+   "name": "activist",
+   "file": "activist_raw.mp3",
+   "pitch": 1.0
+  },
+  "T": {
+   "name": "tata",
+   "file": "tata_raw.mp3",
+   "pitch": 1.0
+  },
+  "B": {
+   "name": "batrana",
+   "file": "batrana_raw.mp3",
+   "pitch": 0.97
+  }
+ },
+ "captions": {
+  "O1": {
+   "ro": "Deschideți! Repede!",
+   "orig": "Открывайте! Быстро!"
+  },
+  "O2": {
+   "ro": "Ciobanu Ion?",
+   "orig": "Чобану Ион?"
+  },
+  "O3": {
+   "ro": "Fără vorbă! Strângeți-vă!",
+   "orig": "Не разговаривать! Собирайтесь!"
+  },
+  "O4": {
+   "ro": "Bărbații — separat!",
+   "orig": "Мужчины — отдельно!"
+  }
+ },
+ "narration": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6",
+  "I7",
+  "I8",
+  "I10",
+  "I11",
+  "I12",
+  "I13",
+  "B1",
+  "B2",
+  "B3"
+ ]
+}

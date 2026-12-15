@@ -41,12 +41,18 @@ export class Overlay {
   // captions for time t
   captions(t, { y = 1240 } = {}) {
     const c = this.x;
+    if (!this._cut) {
+      // a caption ends when the next line starts, so two speakers never overlap on screen
+      const sorted = [...this.lines].sort((a, b) => a.t0 - b.t0);
+      sorted.forEach((l, i) => { l.cut = i + 1 < sorted.length ? sorted[i + 1].t0 - 0.08 : 1e9; });
+      this._cut = true;
+    }
     for (const l of this.lines) {
-      if (t < l.t0 - 0.05 || t > l.t1 + 0.6) continue;
+      if (t < l.t0 - 0.05 || t > l.t1 + 0.6 || t >= l.cut) continue;
       const col = COLORS[l.spk] || '#fff';
       if (l.cap) {
         // translated foreign line: whole caption + small original
-        const k = seg(t, l.t0 - 0.05, l.t0 + 0.15), out = 1 - seg(t, l.t1 + 0.35, l.t1 + 0.6);
+        const k = seg(t, l.t0 - 0.05, l.t0 + 0.15), out = 1 - Math.max(seg(t, l.t1 + 0.35, l.t1 + 0.6), seg(t, l.cut - 0.12, l.cut));
         const sc = easeOutBack(k);
         const lines = wrap(c, l.cap.ro.toUpperCase(), 88, 960);
         lines.forEach((s, i) => this.strokeText(s, W / 2, y + i * 100, { size: 88, color: col, stroke: 16, scale: sc, alpha: out }));
@@ -56,14 +62,15 @@ export class Overlay {
       const ch = l.chunks;
       for (let i = 0; i < ch.length; i++) {
         const a = ch[i][0].s - 0.04;
-        const b = i + 1 < ch.length ? ch[i + 1][0].s - 0.04 : ch[i][ch[i].length - 1].e + 0.45;
+        const b = Math.min(l.cut, i + 1 < ch.length ? ch[i + 1][0].s - 0.04 : ch[i][ch[i].length - 1].e + 0.45);
         if (t < a || t >= b) continue;
         const words = ch[i];
         const size = l.narr ? 84 : 92;
         c.font = `900 ${size}px Nunito`;
         const txts = words.map((w) => (l.spk === 'batrana' ? w.w : w.w.toUpperCase()));
-        const gap = size * 0.42;
-        const widths = txts.map((s) => c.measureText(s).width + gap);
+        const gap = size * 0.52;
+        const tw = txts.map((s) => c.measureText(s).width);
+        const widths = tw.map((w) => w + gap);
         let total = widths.reduce((p, q) => p + q, 0) - gap;
         let sc0 = Math.min(1, 980 / total);
         let x = W / 2 - (total * sc0) / 2;
@@ -71,9 +78,9 @@ export class Overlay {
         words.forEach((w, j) => {
           const appear = seg(t, w.s - 0.05, w.s + 0.1);
           const active = t >= w.s - 0.05 && t <= w.e + 0.05;
-          const pop = easeOutBack(appear) * (active ? 1.08 : 1);
+          const pop = (appear < 1 ? 1 + (easeOutBack(appear) - 1) * 0.5 : 1) * (active ? 1.04 : 1);
           const ww = widths[j] * sc0;
-          const cx = x + (c.measureText(txts[j]).width * sc0) / 2;
+          const cx = x + (tw[j] * sc0) / 2;
           const wc = active ? col : (l.narr ? '#FFFFFF' : col);
           this.strokeText(txts[j], cx, y + (1 - easeOut(appear)) * 18, { size, color: wc, stroke: 16, scale: sc0 * pop, alpha: fadeOut * clamp(appear * 3, 0, 1) });
           x += ww;
